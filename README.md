@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mission Control Dashboard – Frontend Prototype
 
-## Getting Started
+This repository contains a **mission control dashboard prototype** simulating
+a UAV operator interface. It demonstrates **real-time telemetry handling, WebRTC video streaming, modular React architecture, and performance-aware UI design**.
 
-First, run the development server:
+Intended for **frontend take-home interview prep task**.
+
+---
+
+## Features
+
+- **Real-time Telemetry Panel**  
+  Displays altitude, speed, vertical speed, heading, battery, signal, and latency  
+  Updates every 500ms using a buffered mock telemetry stream
+
+- **Video Panel (WebRTC)**  
+  Uses browser `MediaDevices.getUserMedia()` to simulate a drone camera feed  
+  Displays stream state (active/inactive)
+
+- **Mission Map**  
+  Displays base location, drone marker, heading arrow, and optional flight path  
+  Uses **React Leaflet** with `leaflet-rotatedmarker` plugin
+
+- **Status Panel**  
+  Shows connection state, telemetry last update, video status, and error simulation  
+  Simulates telemetry loss for system-awareness demonstration
+
+- **Control Panel**  
+  Start Mission / Return to Base / Land buttons  
+  Updates mission state in the frontend
+
+- **Performance Awareness**
+  - Event buffering (500ms flush)
+  - Memoized components using `React.memo`, `useMemo`, `useCallback`
+  - Stable props to prevent unnecessary re-renders
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **State Management:** Zustand
+- **Map Rendering:** React Leaflet
+- **Video Streaming:** WebRTC MediaStream API
+- **Styling:** SASS Modules
+- **Testing:** Vitest (optional)
+
+---
+
+## Architecture
+
+Refer to [ARCHITECTURE.md](./ARCHITECTURE.md) for:
+
+- Detailed data flow diagrams
+- Telemetry buffering strategy
+- WebRTC video streaming integration
+- Component responsibilities and layout
+
+Key design principles:
+
+- **Separation of concerns** (service vs. store vs. UI)
+- **Unidirectional data flow**
+- **Predictable state management**
+- **Performance-aware telemetry updates**
+
+---
+
+## Run Instructions
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Run tests (optional)
+npm run test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the app at `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```md
+src/
+app/
+layout.tsx
+page.tsx
+components/
+VideoPanel/
+TelemetryPanel/
+MissionMap/
+StatusPanel/
+ControlPanel/
+services/
+telemetryService.ts
+websocketMock.ts
+hooks/
+useTelemetry.ts
+store/
+telemetryStore.ts
+types/
+telemetry.ts
+styles/
+variables.scss
+ARCHITECTURE.md
+README.md
+```
 
-To learn more about Next.js, take a look at the following resources:
+- **Components:** UI-only, read state from hooks/store, no direct network logic
+- **Services:** Handle mock telemetry and WebRTC setup
+- **Store:** Centralized Zustand store for state management
+- **Hooks:** Provide component subscriptions to store
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Optional Enhancements
 
-## Deploy on Vercel
+- Flight path polyline history (last 30 positions)
+- Battery / signal charts (Recharts or minimal chart library)
+- Latency indicator
+- Additional mock telemetry events
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+These demonstrate **real-world operator UI awareness** but are not required.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Notes
+
+- This is a **frontend prototype** only
+- Demonstrates **WebRTC integration without signaling**
+- **Buffered telemetry updates** to mock real-world performance optimization
+- **Connection simulation** to mock system-awareness handling
